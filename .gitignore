@@ -1,0 +1,18 @@
+# Python virtual environments & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# PlatformIO build artifacts
+firmware/.pio/
+firmware/.vscode/
+
+# Recorded CSI datasets (keep large CSV captures out of git)
+*.csv
+
+# PDFs (reference papers & competition guidelines)
+*.pdf
+
+# OS / Editor
+.DS_Store
+*.swp

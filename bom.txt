@@ -1,0 +1,54 @@
+COMPLETE BILL OF MATERIALS (BOM)
+Project: Wi-Fi CSI Cardiopulmonary (PulseFi), Breathing/Apnea & Fall/Position Monitor
+Architecture: 3-ESP32 Setup (TX + 2x RX with On-Device Edge Impulse on ESP32-S3)
+================================================================================
+
+1. CORE PRODUCT HARDWARE (DEPLOYMENT)
+--------------------------------------------------------------------------------
+[ ] 1x ESP32-S3                  - Main Hub / Receiver #1 (Edge Impulse + PulseFi)
+[ ] 1x ESP32-U                   - Dedicated Transmitter (TX, steady 80 Hz stream)
+[ ] 1x ESP32S NodeMCU32 v1.3     - Receiver #2 (second CSI angle; or DevKit v1)
+[ ] 1x 2.4 GHz External Antenna  - Dipole antenna (e.g., from nRF24) for ESP32-U
+[ ] 1x IPEX/U.FL Pigtail Adapter - Connects the 2.4 GHz antenna to the ESP32-U
+
+2. BATTERY POWER & CHARGING (3 NODES)
+--------------------------------------------------------------------------------
+Option A (DIY Li-ion 18650 - compact & integrated):
+[ ] 3x 18650 Li-ion Cells        - 3.7V, ~2000-3000mAh each (protected cells recommended)
+[ ] 3x 18650 Single-Cell Holders - With wire leads
+[ ] 3x TP4056 Charging Modules   - USB-C with protection (DW01A)
+[ ] 3x 5V Boost Converters       - e.g., MT3608 or similar (steps 3.7V to 5V for VIN)
+[ ] 3x SPDT/Slide Power Switches - On/off switch for each node
+[ ] Short USB-C / Micro-USB cables for charging
+
+Option B (Easiest / Plug-and-Play):
+[ ] 3x Small 5V USB Power Banks  - ~5000mAh+ (note: check they don't auto-shutoff
+                                   at low current, or keep a small load)
+[ ] 3x Short USB-C / Micro-USB cables (match each board's port)
+
+3. OPTIONAL ALERT & STATUS OUTPUT (ON ESP32-S3)
+--------------------------------------------------------------------------------
+[ ] 1x Active Buzzer             - Audible alarm for fall / apnea / abnormal HR
+[ ] 1-2x LEDs + 220 Ohm Resistors- Status indicators (normal / alert)
+[ ] 1x Push Button               - Alarm reset / empty-room calibration trigger
+[ ] Jumper wires / Perfboard     - For wiring & assembly
+
+4. MOUNTING & ENCLOSURES
+--------------------------------------------------------------------------------
+[ ] 3x Small Plastic Project Boxes (or 3D-printed cases)
+    * Non-metal only so Wi-Fi signals aren't blocked.
+[ ] Double-sided tape / Velcro strips / small stands
+    * Mount at chest-to-waist height around the room.
+
+5. TRAINING & CALIBRATION ONLY (NOT PART OF FINAL PRODUCT)
+--------------------------------------------------------------------------------
+[ ] Ground-truth HR reference    - Smartwatch, fitness band, or MAX30102 sensor
+[ ] Laptop / PC                  - Flashing firmware & logging CSI CSV data
+[ ] (Optional) 1x ESP32-CAM      - Record video during training runs to label
+                                   exact fall/posture timestamps, then remove.
+
+6. SOFTWARE & ACCOUNTS (FREE)
+--------------------------------------------------------------------------------
+[ ] ESP-IDF (recommended) or PlatformIO / Arduino IDE
+[ ] Python 3 (serial CSI logging, filtering check, CSV formatting)
+[ ] Edge Impulse free account (upload data, train, INT8 quantize, export C++)
